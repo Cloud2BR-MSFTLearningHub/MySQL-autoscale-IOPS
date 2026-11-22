@@ -55,7 +55,7 @@ When Autoscale IOPS is enabled for Azure Database for MySQL Flexible Server, IOP
 
 ## How to enable IOPS (script)
 
-[Automate Autoscale IOPS using Python and the Azure REST API](automation.md) across resource groups or an entire subscription. Autoscale IOPS is supported only on the General Purpose and Business Critical tiers and cannot currently be enabled through Azure CLI or PowerShell.
+[Automate Autoscale IOPS using Python and the Azure REST API](https://cloud2br-msftlearninghub.github.io/MySQL-autoscale-IOPS/automation/) across resource groups or an entire subscription. Autoscale IOPS is supported only on the General Purpose and Business Critical tiers and cannot currently be enabled through Azure CLI or PowerShell.
 
 ## How to Monitor IOPS Scaling
 
