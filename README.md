@@ -27,6 +27,8 @@ When Autoscale IOPS is enabled for Azure Database for MySQL Flexible Server, IOP
 - During `high demand`, the system `increases IOPS` to maintain performance.
 - During `low demand`, it `scales down` to reduce resource usage and cost.
 
+The maximum IOPS depends on the compute size and storage configuration; autoscaling does not guarantee performance or cost savings for every workload. Compare the [current storage options and limits](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-storage-premium-file-share) and monitor your workload and charges.
+
 ## How to provision 
 
 1. Go to the [Azure Portal](https://portal.azure.com/)
@@ -55,7 +57,7 @@ When Autoscale IOPS is enabled for Azure Database for MySQL Flexible Server, IOP
 
 ## How to enable IOPS (script)
 
-[Automate Autoscale IOPS using Python and the Azure REST API](https://cloud2br-msftlearninghub.github.io/MySQL-autoscale-IOPS/automation/) across resource groups or an entire subscription. Autoscale IOPS is supported only on the General Purpose and Business Critical tiers and cannot currently be enabled through Azure CLI or PowerShell.
+[Explore the Python and Azure REST API examples](https://cloud2br-msftlearninghub.github.io/MySQL-autoscale-IOPS/automation/). They change real servers and have important limitations: they process only the first page of listed resources, filter to General Purpose and Business Critical, and do not wait for asynchronous updates to finish. Review and test them in a nonproduction subscription before use, and independently verify every intended server. Current platform support can differ from the script's filter.
 
 ## How to Monitor IOPS Scaling
 
@@ -80,7 +82,7 @@ Use the metrics available in Azure Monitor to determine when IOPS scale up or do
 
 ### 2. Look for Scaling Patterns
 
-- Sudden increases or decreases that correlate with workload changes indicate that Autoscale IOPS adjusted the performance level.
+- Sudden changes in I/O usage may correlate with workload changes, but usage alone does not prove a specific IOPS limit adjustment.
 - Monitor `IO utilization percentage` to see how close the server is to its current IOPS limit.
 
 ### 3. Enable Alerts (Optional)

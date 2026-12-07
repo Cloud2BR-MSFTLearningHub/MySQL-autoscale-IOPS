@@ -13,10 +13,12 @@ This automation uses [Python 3.7 or later](https://www.python.org/downloads/sour
 </details>
 
 !!! note
-    Use the Azure REST API to automate Autoscale IOPS. Azure CLI and PowerShell do not currently support this setting.
+    These examples use the Azure REST API. Check current Azure CLI and PowerShell documentation for available management options.
 
 !!! warning
-    Autoscale IOPS is available only for the `General Purpose` and `Business Critical` tiers. Burstable B-series servers such as B1ms do not support it.
+    The scripts filter to `GeneralPurpose` and `BusinessCritical`, which is a script limitation rather than a universal service eligibility rule. Check [current storage and tier support](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-storage-premium-file-share) for each server.
+
+    The scripts modify live servers without a final confirmation, read only the first page of resource listings, don't poll asynchronous updates, and can report accepted requests as completed. They also catch errors without a reliable failing exit code. Use only in a nonproduction environment after reviewing the code, scope, permissions, and costs; verify operation status and each server's final configuration independently. They have not been tested against a live Azure subscription.
 
 ## Pre-requisites
 
@@ -53,7 +55,7 @@ Review the [resource-group automation script](https://github.com/Cloud2BR-MSFTLe
 >
 > - Listing all MySQL Flexible Servers in the subscription. <br/>
 > - For each server, retrieving its resource group.  <br/>
-> - Applying the update if the server is in a supported tier (General Purpose or Business Critical).  <br/>
+> - Submitting an update for servers matching the script's General Purpose or Business Critical tier filter. <br/>
 
 Review the [subscription automation script](https://github.com/Cloud2BR-MSFTLearningHub/MySQL-autoscale-IOPS/blob/main/autoscaleMultiple-IOPS/scripts/enable_autoscale_iops_across_subscription.py), then download it to your local machine.
 
